@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Đăng nhập - KicksStore')}"></head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="container my-5 animate-fade-in d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+        <div class="glass-panel p-5" style="width: 100%; max-width: 450px;">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold mb-2">Welcome Back</h2>
+                <p class="text-muted">Đăng nhập để trải nghiệm mua sắm tốt hơn</p>
+            </div>
+            
+            <div th:if="${param.error}" class="alert alert-danger bg-danger bg-opacity-25 border-danger text-white">
+                Sai tên đăng nhập hoặc mật khẩu!
+            </div>
+            <div th:if="${param.logout}" class="alert alert-info bg-info bg-opacity-25 border-info text-white">
+                Đăng xuất thành công.
+            </div>
+            <div th:if="${param.registered}" class="alert alert-success bg-success bg-opacity-25 border-success text-white">
+                Đăng ký thành công! Hãy đăng nhập.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label class="form-label text-muted">Tên đăng nhập</label>
+                    <input type="text" name="username" class="form-control form-control-lg form-control-glass" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted">Mật khẩu</label>
+                    <input type="password" name="password" class="form-control form-control-lg form-control-glass" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-gradient btn-lg w-100">Đăng nhập</button>
+                    <a th:href="@{/register}" class="btn btn-outline-glass w-100 text-muted">Chưa có tài khoản? Đăng ký ngay</a>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4">
+                <small class="text-muted"><i class="bi bi-info-circle me-1"></i>Tài khoản Demo Admin: admin / admin</small><br/>
+                <small class="text-muted"><i class="bi bi-info-circle me-1"></i>Tài khoản Demo User: user / user</small>
+            </div>
+        </div>
+    </div>
+
+    <script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>

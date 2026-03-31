@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Giỏ hàng - KicksStore')}"></head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="container my-5 animate-fade-in">
+        <h2 class="mb-4 fw-bold">Giỏ hàng của bạn</h2>
+        
+        <div th:if="${cartItems.empty}" class="glass-panel p-5 text-center">
+            <i class="bi bi-cart-x display-1 text-muted mb-3"></i>
+            <h3>Giỏ hàng đang trống</h3>
+            <p class="text-muted mb-4">Bạn chưa chọn mua sản phẩm nào.</p>
+            <a th:href="@{/}" class="btn btn-gradient px-4 py-2">Tiếp tục mua sắm</a>
+        </div>
+
+        <div th:if="${!cartItems.empty}" class="row">
+            <div class="col-lg-8 mb-4">
+                <div class="glass-panel p-0 overflow-hidden">
+                    <table class="table table-dark table-hover mb-0 bg-transparent">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="py-3 px-4 border-glass text-white">Sản phẩm</th>
+                                <th class="py-3 text-center border-glass text-white">Đơn giá</th>
+                                <th class="py-3 text-center border-glass text-white">Số lượng</th>
+                                <th class="py-3 text-end px-4 border-glass text-white">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${cartItems}">
+                                <td class="px-4 py-3 align-middle border-glass">
+                                    <div class="d-flex align-items-center">
+                                        <img th:src="${item.product.imageUrl}" class="rounded me-3" width="60" th:alt="${item.product.name}">
+                                        <div>
+                                            <h6 class="mb-0 text-white" th:text="${item.product.name}">Name</h6>
+                                            <a th:href="@{/cart/remove/{id}(id=${item.product.id})}" class="text-danger small text-decoration-none mt-1 d-inline-block"><i class="bi bi-trash"></i> Xoá</a>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="align-middle text-center border-glass" th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Giá</td>
+                                <td class="align-middle text-center border-glass" style="width: 15%;">
+                                    <form th:action="@{/cart/update}" method="post" class="d-flex justify-content-center">
+                                        <input type="hidden" name="productId" th:value="${item.product.id}">
+                                        <input type="number" name="quantity" class="form-control form-control-sm form-control-glass text-center w-75" th:value="${item.quantity}" min="1" onchange="this.form.submit()">
+                                    </form>
+                                </td>
+                                <td class="align-middle text-end px-4 border-glass price-tag" th:text="${#numbers.formatDecimal(item.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'">Tổng</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="glass-panel p-4 sticky-top" style="top: 100px;">
+                    <h4 class="mb-4">Tóm tắt đơn hàng</h4>
+                    
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-white">Tạm tính:</span>
+                        <strong class="text-white" th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</strong>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-3 border-bottom border-glass pb-3">
+                        <span class="text-white">Phí vận chuyển:</span>
+                        <span class="text-success">Miễn phí</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5 text-white">Tổng cộng:</span>
+                        <span class="fs-4 price-tag" th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</span>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a th:href="@{/checkout}" class="btn btn-gradient btn-lg">Tiến hành thanh toán <i class="bi bi-arrow-right ms-2"></i></a>
+                        <a th:href="@{/}" class="btn btn-outline-glass text-white mt-2">Tiếp tục mua hàng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>

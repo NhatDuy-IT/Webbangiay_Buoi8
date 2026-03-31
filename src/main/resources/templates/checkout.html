@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Thanh toán - KicksStore')}"></head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="container my-5 animate-fade-in">
+        <h2 class="mb-4 fw-bold">Thanh Toán & Đặt Hàng</h2>
+        
+        <div class="row">
+            <div class="col-lg-7 mb-4">
+                <div class="glass-panel p-4 mb-4">
+                    <h4 class="mb-4 text-white"><i class="bi bi-person-lines-fill me-2"></i>Thông tin nhận hàng</h4>
+                    <p class="text-muted"><i class="bi bi-info-circle me-1"></i> Vì đây là demo, hệ thống sẽ sử dụng thông tin tài khoản đăng nhập để đặt hàng tự động.</p>
+                    <div class="alert bg-primary bg-opacity-25 border-primary text-white">
+                        <strong>Tài khoản đặt hàng: </strong><span sec:authentication="name">User</span>
+                    </div>
+                </div>
+                
+                <div class="glass-panel p-4">
+                    <h4 class="mb-4 text-white"><i class="bi bi-credit-card me-2"></i>Phương thức thanh toán</h4>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="paymentMethod" id="cod" checked>
+                        <label class="form-check-label text-white" for="cod">
+                            Thanh toán khi nhận hàng (COD)
+                        </label>
+                    </div>
+                    <div class="form-check text-muted">
+                        <input class="form-check-input bg-secondary" type="radio" name="paymentMethod" id="momo" disabled>
+                        <label class="form-check-label" for="momo">
+                            Ví MoMo (Sắp ra mắt)
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-5">
+                <div class="glass-panel p-4 sticky-top" style="top: 100px;">
+                    <h4 class="mb-4 text-white">Đơn hàng của bạn (<span th:text="${@cartService.getCount()}">0</span> sản phẩm)</h4>
+                    
+                    <div class="overflow-auto border-bottom border-glass pb-3 mb-3" style="max-height: 250px;">
+                        <div th:each="item : ${cartItems}" class="d-flex align-items-center mb-3">
+                            <img th:src="${item.product.imageUrl}" class="rounded me-3" width="50" th:alt="${item.product.name}">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0 text-white small" th:text="${item.product.name}">Name</h6>
+                                <span class="text-muted small">SL: x<span th:text="${item.quantity}">1</span></span>
+                            </div>
+                            <div class="price-tag small" th:text="${#numbers.formatDecimal(item.totalPrice, 0, 'COMMA', 0, 'POINT')} + 'đ'">Tổng</div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5 text-white">Tổng cần thanh toán:</span>
+                        <span class="fs-4 price-tag" th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</span>
+                    </div>
+                    
+                    <form th:action="@{/checkout}" method="post">
+                        <button type="submit" class="btn btn-gradient btn-lg w-100">Xác nhận đặt hàng <i class="bi bi-check-circle ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>
